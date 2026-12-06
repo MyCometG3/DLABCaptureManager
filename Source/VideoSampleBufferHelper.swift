@@ -365,12 +365,8 @@ internal final class VideoSampleBufferHelper: @unchecked Sendable {
     ///   - key: Attachment Key
     /// - Returns: Attachment Value (CFDictionary)
     private func extractCFDictionary(_ pixelBuffer :CVImageBuffer, _ key :CFString) -> CFDictionary? {
-        var dict :CFDictionary? = nil
-        if let umCF = CVBufferGetAttachment(pixelBuffer, key, nil) {
-            // umCF :Unmanaged<CFTypeRef>
-            dict = (umCF.takeUnretainedValue() as! CFDictionary)
-        }
-        return dict
+        guard let value = CVBufferCopyAttachment(pixelBuffer, key, nil) else { return nil }
+        return (value as! CFDictionary)
     }
     
     /// Extract CFNumber value of specified key from CFDictionary
