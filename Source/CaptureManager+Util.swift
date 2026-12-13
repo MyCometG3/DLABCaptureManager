@@ -184,6 +184,7 @@ extension CaptureManager {
         info["supportKeying"] = device.supportKeying // BOOL
         info["supportInputFormatDetection"] = device.supportInputFormatDetection // BOOL
         info["supportHDRMetadata"] = device.supportHDRMetadata // BOOL
+        info["supportRec2020Keying"] = device.supportRec2020Keying // BOOL
         return info
     }
     
